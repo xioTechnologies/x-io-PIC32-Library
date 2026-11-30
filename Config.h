@@ -11,6 +11,7 @@
 // Includes
 
 #include "definitions.h"
+#include "InputCapture/InputCapture1.h"
 #include "Spi/Spi1Dma.h"
 #include "Spi/Spi2Dma.h"
 #include "Spi/Spi3Dma.h"
@@ -61,7 +62,7 @@
 
 #define SD_CARD_ARBITER_MAX_NUMBER_OF_CLIENTS   (8)
 
-#define SD_CARD_LOGGER_DIRECTORY                "Data" // must exist on SD card
+#define SD_CARD_LOGGER_DIRECTORY                "Data" // must already exist on SD card
 #define SD_CARD_LOGGER_BUFFER_SIZE              (8192)
 
 //#define SPI1_CS_ACTIVE_HIGH
