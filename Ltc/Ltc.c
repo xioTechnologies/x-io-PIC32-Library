@@ -136,7 +136,7 @@ static bool secondHalfBitPeriodPending;
 static volatile uint64_t holdoffTimeout;
 static volatile int decodeError; // __sync_lock_test_and_set cannot be used with bool
 static volatile uint64_t noSignalTimeout;
-static uint8_t fifoData[(128 * sizeof (FifoPacket)) + 1]; // FIFO capacity is 1 less than size
+static uint8_t fifoData[(LTC_BUFFER_LENGTH * sizeof (FifoPacket)) + 1]; // FIFO capacity is 1 less than size
 static Fifo fifo = {.data = fifoData, .dataSize = sizeof (fifoData)};
 static volatile uint32_t bufferOverflow;
 
