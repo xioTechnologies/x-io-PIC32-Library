@@ -748,6 +748,24 @@ void SdCardPathSetExtension(char* const destination, const size_t destinationSiz
 }
 
 /**
+ * @brief Returns true if the file name is valid. A valid file name may only
+ * contain printable ASCII characters, excluding: " * / : < > ? \ |
+ * @param fileName File name.
+ * @return True if the file name is valid.
+ */
+bool SdCardPathValidFileName(const char* fileName) {
+    for (; *fileName != '\0'; fileName++) {
+        if (((unsigned char) *fileName < 0x20) || ((unsigned char) *fileName > 0x7E)) {
+            return false;
+        }
+        if (strchr("\"*/:<>?\\|", *fileName) != NULL) {
+            return false;
+        }
+    }
+    return true;
+}
+
+/**
  * @brief Creates a string in the format "1,234,567 KB", or "123 bytes" if the
  * size is less than 1 KB. 1 KB = 1024 bytes.
  * @param destination Destination.

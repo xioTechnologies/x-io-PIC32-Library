@@ -171,6 +171,12 @@ void SdCardLoggerTasks(void) {
  */
 static Result Create(void) {
 
+    // Abort if file name invalid
+    if ((SdCardPathValidFileName(settings.fileNamePrefix) == false) || (SdCardPathValidFileName(settings.fileExtension) == false)) {
+        ErrorCallback(SdCardLoggerErrorInvalidFileName);
+        return ResultError;
+    }
+
     // Open directory
     if (SdCardDirectoryOpen(SD_CARD_LOGGER_DIRECTORY) != SdCardResultOk) {
         ErrorCallback(SdCardLoggerErrorFileSystemError);
@@ -580,6 +586,8 @@ const char* SdCardLoggerEventToString(const SdCardLoggerEvent event) {
  */
 const char* SdCardLoggerErrorToString(const SdCardLoggerError error) {
     switch (error) {
+        case SdCardLoggerErrorInvalidFileName:
+            return "Invalid file name";
         case SdCardLoggerErrorFileAlreadyExists:
             return "File already exists";
         case SdCardLoggerErrorSdCardFull:

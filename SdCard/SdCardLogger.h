@@ -65,6 +65,7 @@ typedef enum {
  * @brief Error.
  */
 typedef enum {
+    SdCardLoggerErrorInvalidFileName,
     SdCardLoggerErrorFileAlreadyExists,
     SdCardLoggerErrorSdCardFull,
     SdCardLoggerErrorFileSystemError,

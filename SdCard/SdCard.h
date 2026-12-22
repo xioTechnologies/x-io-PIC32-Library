@@ -94,6 +94,7 @@ void SdCardPathDirectory(char* const destination, const size_t destinationSize, 
 void SdCardPathJoin(char* const destination, const size_t destinationSize, const int numberOfParts, ...);
 void SdCardPathAppend(char* const destination, const size_t destinationSize, const char* const part);
 void SdCardPathSetExtension(char* const destination, const size_t destinationSize, const char* const extension);
+bool SdCardPathValidFileName(const char* fileName);
 void SdCardSizeToString(char* const destination, const size_t destinationSize, const uint64_t size);
 void SdCardPrintCapacity(void);
 void SdCardPrintDirectory(const char* const directory);
